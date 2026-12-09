@@ -22,6 +22,24 @@ public class DigitSum {
      */
     public static int digitSum(int n) {
         // TODO: complete
-        return 0;
+        n = Math.abs(n);
+        int digit_count = -1;
+        int pow_of_10 = -1;
+        for (int i = 0; pow_of_10 <= n; i++) {
+            pow_of_10 = (int) Math.pow(10, i);
+            digit_count += 1;
+        }
+        int[] digits = new int[digit_count];
+        for (int i = 0; i < digit_count; i++) {
+            pow_of_10 = (int) Math.pow(10, digit_count - 1 - i);
+            int digit = (int) n / pow_of_10;
+            n -= digit * pow_of_10;
+            digits[i] = digit;
+        }
+        int sum = 0;
+        for (int i : digits) {
+            sum += i;
+        }
+        return sum;
     }
 }
