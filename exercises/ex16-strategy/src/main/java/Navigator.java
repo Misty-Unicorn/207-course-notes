@@ -44,6 +44,6 @@ public class Navigator {
    */
   public String getDirections(String destination) {
     // TODO: ask the current strategy for the directions and return them.
-    return generator.getDirections(destination);
+    return this.generator.getDirections(destination);
   }
 }
